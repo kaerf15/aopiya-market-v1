@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Target Customer Key Account Assessment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["meta", "assessment"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["customer_slug", "record_status", "task_mode", "source_type", "source_ref"],
+      "properties": {
+        "customer_slug": { "type": "string" },
+        "record_status": {
+          "type": "string",
+          "enum": ["draft", "in_progress", "completed", "archived"]
+        },
+        "task_mode": {
+          "$ref": "../references/judgment-rules.schema.json#/$defs/taskMode"
+        },
+        "source_type": { "type": "string" },
+        "source_ref": { "type": ["string", "null"] },
+        "created_at": { "type": ["string", "null"] },
+        "updated_at": { "type": ["string", "null"] }
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "customer_name",
+        "website",
+        "country_region",
+        "customer_type",
+        "customer_tier",
+        "importance_mark",
+        "admission_conclusion",
+        "customer_grade_suggestion",
+        "current_judgment",
+        "evidence_grade",
+        "downgrade_reason",
+        "cannot_recommend",
+        "missing_evidence",
+        "match_reason",
+        "screening_summary",
+        "priority_hint",
+        "identity_positioning",
+        "main_categories",
+        "contact_completeness",
+        "score_breakdown",
+        "profile_tags",
+        "opportunity_points",
+        "risk_points",
+        "next_actions",
+        "gaps",
+        "pending_verification"
+      ],
+      "properties": {
+        "customer_name": { "type": ["string", "null"] },
+        "website": { "type": ["string", "null"] },
+        "country_region": { "type": ["string", "null"] },
+        "customer_type": { "type": ["string", "null"] },
+        "customer_tier": {
+          "$ref": "../references/judgment-rules.schema.json#/$defs/customerTier"
+        },
+        "importance_mark": {
+          "$ref": "../references/judgment-rules.schema.json#/$defs/importanceMark"
+        },
+        "admission_conclusion": {
+          "$ref": "../references/judgment-rules.schema.json#/$defs/admissionConclusion"
+        },
+        "customer_grade_suggestion": { "type": ["string", "null"] },
+        "current_judgment": { "type": ["string", "null"] },
+        "evidence_grade": {
+          "$ref": "../references/judgment-rules.schema.json#/$defs/evidenceGrade"
+        },
+        "downgrade_reason": { "type": ["string", "null"] },
+        "cannot_recommend": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "missing_evidence": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "match_reason": { "type": ["string", "null"] },
+        "screening_summary": { "type": ["string", "null"] },
+        "priority_hint": {
+          "$ref": "../references/judgment-rules.schema.json#/$defs/priorityHint"
+        },
+        "identity_positioning": { "type": ["string", "null"] },
+        "main_categories": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "contact_completeness": {
+          "$ref": "../references/judgment-rules.schema.json#/$defs/contactCompleteness"
+        },
+        "score_breakdown": {
+          "type": "object",
+          "additionalProperties": {
+            "type": ["number", "string", "null"]
+          }
+        },
+        "profile_tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "opportunity_points": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "risk_points": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "next_actions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "gaps": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "pending_verification": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

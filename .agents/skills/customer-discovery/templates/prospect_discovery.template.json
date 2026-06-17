@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "customer_slug": "",
+    "record_status": "draft",
+    "task_mode": null,
+    "source_type": "manual",
+    "source_ref": null,
+    "created_at": null,
+    "updated_at": null
+  },
+  "discovery": {
+    "customer_name": null,
+    "website": null,
+    "country_region": null,
+    "customer_type": null,
+    "main_categories": [],
+    "match_reason": null,
+    "screening_summary": null,
+    "evidence_snippets": [],
+    "priority_hint": null,
+    "candidate_maturity": null,
+    "gaps": [],
+    "pending_verification": [],
+    "next_step": null
+  }
+}

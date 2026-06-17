@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "customer_slug": "",
+    "record_status": "draft",
+    "task_mode": null,
+    "source_type": "manual",
+    "source_ref": null,
+    "created_at": null,
+    "updated_at": null
+  },
+  "assessment": {
+    "customer_name": null,
+    "website": null,
+    "country_region": null,
+    "customer_type": null,
+    "customer_tier": null,
+    "importance_mark": null,
+    "admission_conclusion": null,
+    "customer_grade_suggestion": null,
+    "current_judgment": null,
+    "evidence_grade": null,
+    "downgrade_reason": null,
+    "cannot_recommend": [],
+    "missing_evidence": [],
+    "match_reason": null,
+    "screening_summary": null,
+    "priority_hint": null,
+    "identity_positioning": null,
+    "main_categories": [],
+    "contact_completeness": "unknown",
+    "score_breakdown": {},
+    "profile_tags": [],
+    "opportunity_points": [],
+    "risk_points": [],
+    "next_actions": [],
+    "gaps": [],
+    "pending_verification": []
+  }
+}

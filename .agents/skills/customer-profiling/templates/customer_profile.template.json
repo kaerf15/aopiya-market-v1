@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "record_id": null,
+    "record_status": "draft",
+    "customer_name": null,
+    "task_mode": null,
+    "task_id": null,
+    "customer_slug": "",
+    "source_type": "manual",
+    "source_ref": null,
+    "pipeline_stage": null,
+    "owner": null,
+    "crm_source": "manual_template",
+    "created_at": null,
+    "updated_at": null,
+    "research_date": null,
+    "researcher": null,
+    "external_ids": {},
+    "source_scope": []
+  },
+  "entity_resolution": {
+    "primary_entity": null,
+    "legal_name": null,
+    "brand_names": [],
+    "aliases": [],
+    "related_entities": [],
+    "excluded_entities": [],
+    "entity_relationship_note": null
+  },
+  "facts": {
+    "country_region": { "value": null, "source": [], "confidence": "unknown", "last_verified_at": null },
+    "website": { "value": null, "source": [], "confidence": "unknown", "last_verified_at": null },
+    "official_social_profiles": { "value": [], "source": [], "confidence": "unknown", "last_verified_at": null },
+    "main_categories": { "value": [], "source": [], "confidence": "unknown", "last_verified_at": null },
+    "identity_positioning": {
+      "value": {
+        "positioning": null,
+        "target_audience": null,
+        "style_keywords": [],
+        "notes": null
+      },
+      "source": [],
+      "confidence": "unknown",
+      "last_verified_at": null
+    },
+    "operating_model": {
+      "value": {
+        "channels": [],
+        "b2b_programs": [],
+        "notes": null
+      },
+      "source": [],
+      "confidence": "unknown",
+      "last_verified_at": null
+    },
+    "stores_showrooms": { "value": [], "source": [], "confidence": "unknown", "last_verified_at": null },
+    "market_coverage": { "value": [], "source": [], "confidence": "unknown", "last_verified_at": null },
+    "social_metrics": { "value": {}, "source": [], "confidence": "unknown", "last_verified_at": null },
+    "operations": {
+      "value": {
+        "scale_signals": [],
+        "pricing_notes": null,
+        "color_palette_notes": null,
+        "product_structure_notes": null,
+        "notes": null
+      },
+      "source": [],
+      "confidence": "unknown",
+      "last_verified_at": null
+    },
+    "team_and_fulfillment": { "value": {}, "source": [], "confidence": "unknown", "last_verified_at": null },
+    "decision_makers": { "value": [], "source": [], "confidence": "unknown", "last_verified_at": null },
+    "contact_info": { "value": [], "source": [], "confidence": "unknown", "last_verified_at": null },
+    "customs_summary": { "value": {}, "source": [], "confidence": "unknown", "last_verified_at": null },
+    "supplier_side_signals": {
+      "value": {
+        "procurement_model": null,
+        "china_dependency_level": null,
+        "notes": null
+      },
+      "source": [],
+      "confidence": "unknown",
+      "last_verified_at": null
+    },
+    "supplier_facts": {
+      "value": [],
+      "source": [],
+      "confidence": "unknown",
+      "last_verified_at": null
+    },
+    "risk_facts": {
+      "value": [],
+      "source": [],
+      "confidence": "unknown",
+      "last_verified_at": null
+    }
+  },
+  "opinions_and_uncertainties": {
+    "opinions": [],
+    "uncertain_items": [],
+    "conflicts": [],
+    "supplier_based_inferences": []
+  },
+  "evidence_and_status": {
+    "contact_completeness": "unknown",
+    "matched_items": [],
+    "gaps": [],
+    "pending_verification": [],
+    "publicly_unavailable": [],
+    "supplier_usage_boundary_note": null
+  },
+  "judgment_reserved": {
+    "customer_tier": null,
+    "importance_mark": null,
+    "admission_conclusion": null,
+    "profile_tags": [],
+    "next_actions": []
+  }
+}

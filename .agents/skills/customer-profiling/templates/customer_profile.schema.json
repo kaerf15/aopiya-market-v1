@@ -1,0 +1,322 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Overseas Key Account Customer Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "meta",
+    "entity_resolution",
+    "facts",
+    "opinions_and_uncertainties",
+    "evidence_and_status",
+    "judgment_reserved"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["customer_slug", "record_status", "task_mode", "source_type", "source_ref", "customer_name"],
+      "properties": {
+        "record_id": { "type": ["string", "null"] },
+        "record_status": {
+          "type": "string",
+          "enum": ["draft", "in_progress", "completed", "archived"]
+        },
+        "customer_name": { "type": ["string", "null"] },
+        "task_mode": {
+          "$ref": "../references/profiling-rules.schema.json#/$defs/taskMode"
+        },
+        "task_id": { "type": ["string", "null"] },
+        "customer_slug": { "type": "string" },
+        "source_type": { "type": "string" },
+        "source_ref": { "type": ["string", "null"] },
+        "pipeline_stage": { "type": ["string", "null"] },
+        "owner": { "type": ["string", "null"] },
+        "crm_source": { "type": ["string", "null"] },
+        "created_at": { "type": ["string", "null"] },
+        "updated_at": { "type": ["string", "null"] },
+        "research_date": { "type": ["string", "null"] },
+        "researcher": { "type": ["string", "null"] },
+        "external_ids": {
+          "type": "object",
+          "additionalProperties": {
+            "type": ["string", "null"]
+          }
+        },
+        "source_scope": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "entity_resolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary_entity",
+        "legal_name",
+        "brand_names",
+        "aliases",
+        "related_entities",
+        "excluded_entities",
+        "entity_relationship_note"
+      ],
+      "properties": {
+        "primary_entity": { "type": ["string", "null"] },
+        "legal_name": { "type": ["string", "null"] },
+        "brand_names": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "aliases": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "related_entities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "relationship", "status"],
+            "properties": {
+              "name": { "type": "string" },
+              "relationship": { "type": "string" },
+              "status": {
+                "type": "string",
+                "enum": ["confirmed", "candidate", "pending_verification"]
+              }
+            }
+          }
+        },
+        "excluded_entities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "reason"],
+            "properties": {
+              "name": { "type": "string" },
+              "reason": { "type": "string" }
+            }
+          }
+        },
+        "entity_relationship_note": { "type": ["string", "null"] }
+      }
+    },
+    "facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "country_region",
+        "website",
+        "official_social_profiles",
+        "main_categories",
+        "identity_positioning",
+        "operating_model",
+        "stores_showrooms",
+        "market_coverage",
+        "social_metrics",
+        "operations",
+        "team_and_fulfillment",
+        "decision_makers",
+        "contact_info",
+        "customs_summary",
+        "supplier_side_signals",
+        "supplier_facts",
+        "risk_facts"
+      ],
+      "properties": {
+        "country_region": { "$ref": "#/$defs/evidenceField" },
+        "website": { "$ref": "#/$defs/evidenceField" },
+        "official_social_profiles": { "$ref": "#/$defs/evidenceField" },
+        "main_categories": { "$ref": "#/$defs/evidenceField" },
+        "identity_positioning": { "$ref": "#/$defs/evidenceField" },
+        "operating_model": { "$ref": "#/$defs/evidenceField" },
+        "stores_showrooms": { "$ref": "#/$defs/evidenceField" },
+        "market_coverage": { "$ref": "#/$defs/evidenceField" },
+        "social_metrics": { "$ref": "#/$defs/evidenceField" },
+        "operations": { "$ref": "#/$defs/evidenceField" },
+        "team_and_fulfillment": { "$ref": "#/$defs/evidenceField" },
+        "decision_makers": { "$ref": "#/$defs/evidenceField" },
+        "contact_info": { "$ref": "#/$defs/contactEvidenceField" },
+        "customs_summary": { "$ref": "#/$defs/evidenceField" },
+        "supplier_side_signals": { "$ref": "#/$defs/evidenceField" },
+        "supplier_facts": { "$ref": "#/$defs/evidenceField" },
+        "risk_facts": { "$ref": "#/$defs/evidenceField" }
+      }
+    },
+    "opinions_and_uncertainties": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["opinions", "uncertain_items", "conflicts", "supplier_based_inferences"],
+      "properties": {
+        "opinions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/narrativeItem" }
+        },
+        "uncertain_items": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/narrativeItem" }
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["field", "sources", "note"],
+            "properties": {
+              "field": { "type": "string" },
+              "sources": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "supplier_based_inferences": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/narrativeItem" }
+        }
+      }
+    },
+    "evidence_and_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contact_completeness",
+        "matched_items",
+        "gaps",
+        "pending_verification",
+        "publicly_unavailable",
+        "supplier_usage_boundary_note"
+      ],
+      "properties": {
+        "contact_completeness": {
+          "$ref": "../references/profiling-rules.schema.json#/$defs/contactCompleteness"
+        },
+        "matched_items": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "gaps": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "pending_verification": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "publicly_unavailable": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "supplier_usage_boundary_note": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "judgment_reserved": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "customer_tier",
+        "importance_mark",
+        "admission_conclusion",
+        "profile_tags",
+        "next_actions"
+      ],
+      "properties": {
+        "customer_tier": { "type": ["string", "null"] },
+        "importance_mark": { "type": ["string", "null"] },
+        "admission_conclusion": { "type": ["string", "null"] },
+        "profile_tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "next_actions": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "evidenceField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "source", "confidence", "last_verified_at"],
+      "properties": {
+        "value": {},
+        "source": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low", "unknown"]
+        },
+        "last_verified_at": { "type": ["string", "null"] }
+      }
+    },
+    "contactPoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["channel", "value"],
+      "properties": {
+        "channel": {
+          "type": "string",
+          "enum": [
+            "email",
+            "phone",
+            "whatsapp",
+            "wechat",
+            "telegram",
+            "contact_form",
+            "linkedin",
+            "facebook",
+            "instagram",
+            "x",
+            "other"
+          ]
+        },
+        "value": { "type": "string", "minLength": 1 },
+        "label": { "type": ["string", "null"] },
+        "note": { "type": ["string", "null"] }
+      }
+    },
+    "contactEvidenceField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "source", "confidence", "last_verified_at"],
+      "properties": {
+        "value": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/contactPoint" }
+        },
+        "source": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low", "unknown"]
+        },
+        "last_verified_at": { "type": ["string", "null"] }
+      }
+    },
+    "narrativeItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["statement", "source", "note"],
+      "properties": {
+        "statement": { "type": "string" },
+        "source": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "note": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

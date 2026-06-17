@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Customer Judgment Shared Rules",
+  "$defs": {
+    "taskMode": {
+      "type": ["string", "null"],
+      "enum": ["judge", "hybrid", null]
+    },
+    "customerTier": {
+      "type": ["string", "null"],
+      "enum": [
+        "ODM大客户",
+        "大客户",
+        "中客户",
+        "小客户",
+        "候选ODM大客户",
+        "候选大客户",
+        "候选中客户",
+        "候选小客户",
+        "待核验层级",
+        null
+      ]
+    },
+    "importanceMark": {
+      "type": ["string", "null"],
+      "enum": ["优先推进", "补证推进", "培育观察", "低优先级跟进", null]
+    },
+    "admissionConclusion": {
+      "type": ["string", "null"],
+      "enum": ["优先准入", "条件准入", "储备培育", "不建议准入", null]
+    },
+    "priorityHint": {
+      "type": ["string", "null"],
+      "enum": ["high", "medium", "low", null]
+    },
+    "evidenceGrade": {
+      "type": ["string", "null"],
+      "enum": ["A", "B", "C", "D", null]
+    },
+    "contactCompleteness": {
+      "type": "string",
+      "enum": ["complete", "partial", "severely_missing", "unknown"]
+    }
+  },
+  "rules": {
+    "forbidden_combinations": [
+      {
+        "when": {
+          "meta.record_status": "completed",
+          "meta.task_mode": null
+        },
+        "message": "record_status 为 completed 时，meta.task_mode 不应为空"
+      },
+      {
+        "when": {
+          "assessment.customer_tier": "待核验层级",
+          "assessment.importance_mark": "优先推进"
+        },
+        "message": "待核验层级不得直接标记为优先推进"
+      },
+      {
+        "when": {
+          "assessment.customer_tier": "待核验层级",
+          "assessment.admission_conclusion": "优先准入"
+        },
+        "message": "待核验层级不得直接给优先准入"
+      },
+      {
+        "when": {
+          "assessment.contact_completeness_in": ["unknown", "severely_missing"],
+          "assessment.importance_mark": "优先推进"
+        },
+        "message": "联络完整度不足时，不得直接标记为优先推进"
+      },
+      {
+        "when": {
+          "assessment.contact_completeness_in": ["unknown", "severely_missing"],
+          "assessment.admission_conclusion": "优先准入"
+        },
+        "message": "联络完整度不足时，不得直接给优先准入"
+      },
+      {
+        "when": {
+          "assessment.importance_mark": "低优先级跟进",
+          "assessment.admission_conclusion": "优先准入"
+        },
+        "message": "低优先级跟进不得与优先准入同时出现"
+      },
+      {
+        "when": {
+          "assessment.importance_mark": "优先推进",
+          "assessment.admission_conclusion": "不建议准入"
+        },
+        "message": "不建议准入不得与优先推进同时出现"
+      },
+      {
+        "when": {
+          "assessment.evidence_grade_in": ["C", "D"],
+          "assessment.importance_mark": "优先推进"
+        },
+        "message": "证据等级为 C/D 时不得直接标记为优先推进"
+      },
+      {
+        "when": {
+          "assessment.evidence_grade_in": ["C", "D"],
+          "assessment.admission_conclusion": "优先准入"
+        },
+        "message": "证据等级为 C/D 时不得直接给优先准入"
+      }
+    ]
+  }
+}

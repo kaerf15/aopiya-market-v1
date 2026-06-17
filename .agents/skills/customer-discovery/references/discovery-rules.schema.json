@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Customer Discovery Shared Rules",
+  "$defs": {
+    "taskMode": {
+      "type": ["string", "null"],
+      "enum": ["discover", "hybrid", null]
+    },
+    "priorityHint": {
+      "type": ["string", "null"],
+      "enum": ["high", "medium", "low", null]
+    },
+    "candidateMaturity": {
+      "type": ["string", "null"],
+      "enum": ["lead", "prospect", null]
+    },
+    "nextStep": {
+      "type": ["string", "null"],
+      "enum": ["profiling", "hold", "blocked", null]
+    }
+  },
+  "rules": {
+    "forbidden_combinations": [
+      {
+        "when": {
+          "meta.record_status": "completed",
+          "meta.task_mode": null
+        },
+        "message": "record_status 为 completed 时，meta.task_mode 不应为空"
+      }
+    ]
+  }
+}

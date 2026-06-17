@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Customer Profiling Shared Rules",
+  "$defs": {
+    "taskMode": {
+      "type": ["string", "null"],
+      "enum": ["enrich", "hybrid", null]
+    },
+    "contactCompleteness": {
+      "type": "string",
+      "enum": ["complete", "partial", "severely_missing", "unknown"]
+    }
+  },
+  "rules": {
+    "forbidden_combinations": [
+      {
+        "when": {
+          "meta.record_status": "completed",
+          "meta.task_mode": null
+        },
+        "message": "record_status 为 completed 时，meta.task_mode 不应为空"
+      },
+      {
+        "when": {
+          "evidence_and_status.contact_completeness": "complete",
+          "facts.website.value_empty": true
+        },
+        "message": "联络完整度为 complete 时，facts.website.value 不应仍为空"
+      },
+      {
+        "when": {
+          "evidence_and_status.contact_completeness": "complete",
+          "facts.contact_info.value_empty": true
+        },
+        "message": "联络完整度为 complete 时，facts.contact_info.value 不应仍为空"
+      },
+      {
+        "when": {
+          "evidence_and_status.contact_completeness": "partial",
+          "facts.contact_info.value_empty": true
+        },
+        "message": "联络完整度为 partial 时，facts.contact_info.value 不应仍为空"
+      },
+      {
+        "when": {
+          "evidence_and_status.contact_completeness": "severely_missing",
+          "evidence_and_status.gaps_empty": true,
+          "evidence_and_status.pending_verification_empty": true,
+          "evidence_and_status.publicly_unavailable_empty": true
+        },
+        "message": "联络严重缺失时，必须在 gaps/pending_verification/publicly_unavailable 中登记缺口"
+      }
+    ]
+  }
+}
